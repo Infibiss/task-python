@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     celery_broker_url: str = "redis://redis:6379/0"
     celery_result_backend: str = "redis://redis:6379/1"
     celery_task_always_eager: bool = False
+    celery_task_store_eager_result: bool = False
+    celery_task_eager_propagates: bool = False
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 

@@ -12,6 +12,8 @@ celery_app = Celery(
 celery_app.conf.update(
     imports=("app.tasks.analytics_tasks",),
     task_always_eager=settings.celery_task_always_eager,
+    task_store_eager_result=settings.celery_task_store_eager_result,
+    task_eager_propagates=settings.celery_task_eager_propagates,
     task_ignore_result=False,
     task_serializer="json",
     result_serializer="json",
